@@ -1,11 +1,16 @@
 
-  # Gowriganesha Website Design
+# Gowriganesha Website
 
-  This is a code bundle for Gowriganesha Website Design. The original project is available at https://www.figma.com/design/T4kC9jo5tXQcOBVntKZ4Py/Gowriganesha-Website-Design.
+This is the website for [gowriganeshaclayandmudart.in](https://gowriganeshaclayandmudart.in/). The original design is available at [Figma](https://www.figma.com/design/T4kC9jo5tXQcOBVntKZ4Py/Gowriganesha-Website-Design).
 
-  ## Running the code
+## Local development
 
-  Run `npm i` to install the dependencies.
+Run `npm ci` to install dependencies, then `npm run dev` to start the development server.
 
-  Run `npm run dev` to start the development server.
-  
+Run `npm run build` to create a production build in `dist/`.
+
+## Deployment
+
+Merging a pull request into `main` updates the `main` branch and automatically runs the GitHub Actions workflow in `.github/workflows/deploy.yml`. It builds the site and publishes `dist/` to the `gh-pages` branch, which GitHub Pages serves at `gowriganeshaclayandmudart.in`.
+
+The custom-domain `CNAME` file is stored in `public/CNAME` and included in each production build. A manual deployment is also available with `npm run deploy`.
