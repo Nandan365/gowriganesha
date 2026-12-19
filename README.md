@@ -1,7 +1,7 @@
 
-# Gowriganesha Website
+# GowriGanesha Website
 
-This is the website for [gowriganeshaclayandmudart.in](https://gowriganeshaclayandmudart.in/). The original design is available at [Figma](https://www.figma.com/design/T4kC9jo5tXQcOBVntKZ4Py/Gowriganesha-Website-Design).
+This is the website for [gowriganeshaclayandmudart.in](https://gowriganeshaclayandmudart.in/). The original design is available at [GowriGanesha on Figma](https://www.figma.com/design/T4kC9jo5tXQcOBVntKZ4Py/Gowriganesha-Website-Design).
 
 ## Local development
 

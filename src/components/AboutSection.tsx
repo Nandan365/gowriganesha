@@ -1,56 +1,46 @@
-import { useState, useEffect } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import ganeshaImage from '../../about us photo/1.jpeg';
 
 export function AboutSection() {
-  const [imageUrl, setImageUrl] = useState<string>('');
-
-  useEffect(() => {
-    const loadImage = async () => {
-      const modules = import.meta.glob('../../about us photo/**/*.{jpg,jpeg,png,gif}', { eager: true });
-      const images = Object.entries(modules);
-      if (images.length > 0) {
-        setImageUrl((images[0][1] as { default: string }).default);
-      }
-    };
-    loadImage();
-  }, []);
-
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'var(--soft-white)' }}>
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Image */}
-          <div className="order-2 md:order-1">
-            {imageUrl && (
-              <img 
-                src={imageUrl}
-                alt="Artist guiding participants"
-                className="w-full h-[400px] object-cover rounded-2xl shadow-xl"
-              />
-            )}
+    <section id="about" className="about-section section-space">
+      <div className="section-container about-grid">
+        <div className="about-visual">
+          <img
+            src={ganeshaImage}
+            alt="Artist guiding participants through a clay workshop"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="about-photo-note">
+            <span className="note-mark">✳</span>
+            <span>Earth in our hands,<br />imagination everywhere.</span>
           </div>
+        </div>
 
-          {/* Text Content */}
-          <div className="order-1 md:order-2">
-            <h2 
-              className="text-3xl sm:text-4xl md:text-5xl mb-6" 
-              style={{ color: 'var(--clay-brown)', fontFamily: 'Georgia, serif' }}
-            >
-              About Us
-            </h2>
-            <div className="space-y-4 text-gray-700 leading-relaxed">
-              <p>
-                At <span style={{ color: 'var(--terracotta)' }} className="font-semibold">Gowriganesha</span>, we bring the ancient art of clay and mud sculpting to your celebrations, creating unforgettable interactive experiences.
-              </p>
-              <p>
-                Our expert artisans conduct engaging workshops where participants of all ages can explore their creativity through hands-on clay modeling activities. We specialize in making every event memorable through the timeless medium of natural clay.
-              </p>
-              <p>
-                Perfect for birthday parties, weddings, corporate team-building activities, and cultural festivals, our workshops blend tradition with modern engagement, offering an eco-friendly and culturally rich experience that leaves lasting memories.
-              </p>
-              <p>
-                Whether you're celebrating a special occasion or looking to foster team bonding, we create customized clay art experiences that inspire creativity, connection, and joy.
-              </p>
-            </div>
+        <div className="about-copy">
+          <p className="eyebrow">A little about us</p>
+          <h2 className="section-title">
+            Clay is the material.
+            <br />
+            <em>Connection is the magic.</em>
+          </h2>
+          <p>
+            GowriGanesha brings the joy of clay and mud art to the moments people gather for.
+            We create welcoming, guided workshops where curious hands can slow down, get a little
+            messy and shape something personal.
+          </p>
+          <p>
+            From birthdays and school events to team days and cultural celebrations, we make it
+            easy to share a creative experience—right where your event is happening.
+          </p>
+          <a className="text-link text-link-clay" href="https://wa.me/919916607655">
+            Tell us what you’re planning <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
+          <div className="about-highlights" aria-label="Workshop details">
+            <span>Based in Bengaluru</span>
+            <span>All ages welcome</span>
+            <span>We bring the clay to you</span>
           </div>
         </div>
       </div>
