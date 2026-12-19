@@ -1,115 +1,43 @@
-import { MapPin, Phone, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'var(--natural-beige)' }}>
-      <div className="max-w-4xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 
-            className="text-3xl sm:text-4xl md:text-5xl mb-4" 
-            style={{ color: 'var(--clay-brown)', fontFamily: 'Georgia, serif' }}
-          >
-            Get in Touch
-          </h2>
-          <p className="text-gray-600 text-lg">
-            Ready to bring clay art to your event? Contact us today!
+    <section id="contact" className="contact-section section-space">
+      <div className="section-container contact-panel">
+        <div className="contact-copy">
+          <p className="eyebrow">Let’s make something together</p>
+          <h2 className="section-title">Your next gathering<br /><em>could use a little clay.</em></h2>
+          <p>
+            Tell us what you’re celebrating and we’ll help shape a workshop that feels right
+            for your people.
           </p>
+          <a
+            className="button button-primary contact-button"
+            href="https://wa.me/919916607655?text=Hi%20GowriGanesha%2C%20I%27d%20like%20to%20plan%20a%20clay%20art%20workshop."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            Chat with us on WhatsApp
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Contact Information */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 sm:p-12">
-          <div className="grid sm:grid-cols-2 gap-8 mb-10">
-            {/* Location */}
-            <div className="flex items-start gap-4">
-              <div 
-                className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: 'var(--terracotta)' }}
-              >
-                <MapPin className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h3 className="mb-2" style={{ color: 'var(--clay-brown)' }}>Location</h3>
-                <p className="text-gray-600">Bangalore</p>
-              </div>
-            </div>
-
-            {/* Phone */}
-            <div className="flex items-start gap-4">
-              <div 
-                className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: 'var(--terracotta)' }}
-              >
-                <Phone className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h3 className="mb-2" style={{ color: 'var(--clay-brown)' }}>Phone</h3>
-                <a 
-                  href="tel:+919916607655" 
-                  className="text-gray-600 hover:text-[var(--terracotta)] transition-colors"
-                >
-                  +91 9916607655
-                </a>
-              </div>
-            </div>
-
-            {/* Email */}
-            <div className="flex items-start gap-4">
-              <div 
-                className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: 'var(--terracotta)' }}
-              >
-                <Mail className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h3 className="mb-2" style={{ color: 'var(--clay-brown)' }}>Email</h3>
-                <a 
-                  href="mailto:gowriganesha@email.com" 
-                  className="text-gray-600 hover:text-[var(--terracotta)] transition-colors break-all"
-                >
-                  gowriganesha@email.com
-                </a>
-              </div>
-            </div>
-
-            {/* WhatsApp */}
-            <div className="flex items-start gap-4">
-              <div 
-                className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: 'var(--terracotta)' }}
-              >
-                <MessageCircle className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h3 className="mb-2" style={{ color: 'var(--clay-brown)' }}>WhatsApp</h3>
-                <a 
-                  href="https://wa.me/919916607655" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-[var(--terracotta)] transition-colors"
-                >
-                  Chat with us
-                </a>
-              </div>
-            </div>
+        <div className="contact-details">
+          <p className="eyebrow">Come say hello</p>
+          <a href="tel:+919916607655" className="contact-detail">
+            <span className="contact-icon"><Phone size={18} /></span>
+            <span><small>Call us</small>+91 99166 07655</span>
+          </a>
+          <a href="mailto:gowriganesha@email.com" className="contact-detail">
+            <span className="contact-icon"><Mail size={18} /></span>
+            <span><small>Email</small>gowriganesha@email.com</span>
+          </a>
+          <div className="contact-detail">
+            <span className="contact-icon"><MapPin size={18} /></span>
+            <span><small>Based in</small>Bengaluru, India</span>
           </div>
-
-          {/* CTA Button */}
-          <div className="text-center pt-6 border-t" style={{ borderColor: 'var(--natural-beige)' }}>
-            <a 
-              href="https://wa.me/919916607655" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-10 py-4 text-lg rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-              style={{ 
-                backgroundColor: 'var(--terracotta)', 
-                color: 'white',
-              }}
-            >
-              <MessageCircle className="w-6 h-6" />
-              Book an Art Activities
-            </a>
-          </div>
+          <p className="contact-note">Workshops are arranged for your event and location.</p>
         </div>
       </div>
     </section>

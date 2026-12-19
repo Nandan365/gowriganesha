@@ -1,77 +1,54 @@
-import { Leaf, Users, UserCheck, Award, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Hand, Heart, Sparkles } from 'lucide-react';
 
-const features = [
+const steps = [
   {
-    id: 1,
-    icon: Leaf,
-    title: 'Eco-Friendly Natural Materials',
-    description: 'We use 100% natural clay and mud, ensuring a safe and environmentally conscious experience.'
+    number: '01',
+    icon: Heart,
+    title: 'Tell us about your day',
+    description: 'Share the occasion, age group and kind of gathering you have in mind.',
   },
   {
-    id: 2,
+    number: '02',
+    icon: Hand,
+    title: 'We bring the clay',
+    description: 'We arrive with the materials and guide everyone through a hands-on activity.',
+  },
+  {
+    number: '03',
     icon: Sparkles,
-    title: 'Interactive & Engaging Activities',
-    description: 'Hands-on activities that captivate participants and create memorable moments.'
+    title: 'Make something yours',
+    description: 'Enjoy the process, make a keepsake and take home a moment you shaped yourself.',
   },
-  {
-    id: 3,
-    icon: Users,
-    title: 'Suitable for All Age Groups',
-    description: 'From children to adults, our workshops are designed for everyone to enjoy.'
-  },
-  {
-    id: 4,
-    icon: Award,
-    title: 'Professional Event Handling',
-    description: 'Experienced facilitators ensure smooth, organized, and delightful activities.'
-  },
-  {
-    id: 5,
-    icon: UserCheck,
-    title: 'Cultural & Creative Experience',
-    description: 'Blend traditional Indian artistry with modern creative expression.'
-  }
 ];
 
 export function WhyChooseSection() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'var(--soft-white)' }}>
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 
-            className="text-3xl sm:text-4xl md:text-5xl mb-4" 
-            style={{ color: 'var(--clay-brown)', fontFamily: 'Georgia, serif' }}
-          >
-            Why Choose Gowriganesha
-          </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Experience the difference with our unique approach to clay art workshops
+    <section className="process-section section-space">
+      <div className="section-container">
+        <div className="process-heading">
+          <p className="eyebrow">Easy to plan, lovely to remember</p>
+          <h2 className="section-title">From first hello<br /><em>to hands full of clay.</em></h2>
+          <p>
+            A thoughtful little workshop can fit right into your event. We’ll help make the
+            planning simple and the making memorable.
           </p>
+          <a className="button button-light" href="https://wa.me/919916607655">
+            Start a conversation <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Features Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature) => {
-            const IconComponent = feature.icon;
+        <div className="process-steps">
+          {steps.map((step) => {
+            const StepIcon = step.icon;
             return (
-              <div 
-                key={feature.id}
-                className="flex flex-col items-center text-center p-8 rounded-2xl bg-white shadow-md hover:shadow-xl transition-shadow duration-300"
-              >
-                <div 
-                  className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
-                  style={{ backgroundColor: 'var(--terracotta)' }}
-                >
-                  <IconComponent className="w-8 h-8 text-white" />
+              <article className="process-step" key={step.number}>
+                <div className="process-step-top">
+                  <span>{step.number}</span>
+                  <StepIcon size={22} strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h3 className="text-xl mb-3" style={{ color: 'var(--clay-brown)' }}>
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
             );
           })}
         </div>

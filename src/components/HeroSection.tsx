@@ -1,80 +1,57 @@
-import { useState, useEffect } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import heroImage from '../../photos/IMG_0586.jpg';
 
 export function HeroSection() {
-  const [backgroundImage, setBackgroundImage] = useState<string>('');
-
-  useEffect(() => {
-    const loadBackground = async () => {
-      const modules = import.meta.glob('../../background/**/*.{jpg,jpeg,png,gif}', { eager: true });
-      const images = Object.entries(modules);
-      if (images.length > 0) {
-        setBackgroundImage((images[0][1] as { default: string }).default);
-      }
-    };
-    loadBackground();
-  }, []);
-
   return (
-    <section id="home" className="relative h-screen min-h-[600px] flex items-center justify-center">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        {backgroundImage && (
-          <>
-            {/* Blurred background to fill entire section */}
-            <img 
-              src={backgroundImage}
-              alt="Clay art workshop background"
-              className="absolute inset-0 w-full h-full object-cover blur-lg"
-            />
-            {/* Actual background image shrunk horizontally and centered */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <img 
-                src={backgroundImage}
-                alt="Clay art workshop"
-                className="h-full w-auto max-w-[60%] object-contain"
-              />
-            </div>
-          </>
-        )}
-        <div className="absolute inset-0 bg-black/40"></div>
-      </div>
-
-      {/* Hero Content */}
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-between px-4 sm:px-6 lg:px-8 py-20">
-        {/* Top: Gowriganesha Heading */}
-        <div className="text-center" style={{ marginTop: '50px' }}>
-          <h1 
-            className="text-5xl sm:text-6xl md:text-7xl font-bold" 
-            style={{ 
-              color: 'var(--soft-white)',
-              fontFamily: '"Playfair Display", serif',
-              textShadow: '3px 3px 6px rgba(0,0,0,0.5)'
-            }}
-          >
-            Gowriganesha
+    <section id="home" className="hero-section">
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-dot" /> Clay art experiences · Bengaluru</p>
+          <h1>
+            Make a little
+            <br />
+            <em>room for wonder.</em>
           </h1>
+          <p className="hero-description">
+            We bring clay, creativity and a hands-on artist to your celebration, school or workplace.
+            The best part? Everyone gets to make something of their own.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="https://wa.me/919916607655">
+              Plan your workshop <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <a className="text-link" href="#gallery">
+              See what we make <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <p className="hero-footnote">For birthdays, school days, team gatherings and everything worth celebrating.</p>
         </div>
 
-        {/* Bottom: Subtitle and Button */}
-        <div className="text-center max-w-4xl mx-auto">
-          <p className="text-xl sm:text-2xl md:text-3xl text-white mb-8 font-light" style={{ fontFamily: '"Lora", serif' }}>
-            Live Clay & Mud Art Experiences for Your Special Events
-          </p>
-          <a 
-            href="https://wa.me/919916607655" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 text-lg rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
-            style={{ 
-              backgroundColor: 'var(--terracotta)', 
-              color: 'white',
-            }}
-          >
-            <MessageCircle className="w-6 h-6" />
-            Enquire via WhatsApp
-          </a>
+        <div className="hero-visual">
+          <div className="hero-photo-frame">
+            <img
+              src={heroImage}
+              alt="Hand-shaped clay Ganesha resting among stones and greenery"
+              fetchpriority="high"
+            />
+            <div className="hero-photo-caption">
+              <span className="caption-kicker">Made together</span>
+              <span>One small piece. A lovely big memory.</span>
+            </div>
+          </div>
+          <div className="hero-stamp" aria-hidden="true">
+            <span>Made by hand</span>
+            <span className="stamp-star">✳</span>
+            <span>Made with joy</span>
+          </div>
         </div>
+      </div>
+      <div className="hero-bottom-line">
+        <span>Live clay &amp; mud art</span>
+        <span aria-hidden="true">✳</span>
+        <span>Thoughtful gatherings</span>
+        <span aria-hidden="true">✳</span>
+        <span>Little handmade keepsakes</span>
       </div>
     </section>
   );
